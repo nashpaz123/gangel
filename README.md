@@ -1,0 +1,2 @@
+# Guardian Angel
+Hebrew-first orthopedic pre-visit intake and clinician CRM. Collect and organize patient-reported information; never diagnose or recommend treatment. See docs/ for design and budget. Status: planning only; no infrastructure deployed. Use synthetic data until security and clinical approval.
