@@ -1,0 +1,2 @@
+# Codex instructions
+Read docs before implementation. Minimize cash expenditure; owner develops internally. Keep Hebrew RTL and accessible mobile touch UX. Use versioned deterministic question trees; LLM extracts, clarifies and summarizes only. Never infer missing clinical facts. Preserve provenance and patient confirmation. No secrets, real patient data or internal clinical source files in git. Use synthetic fixtures. Do not deploy paid resources without explicit approval. Run tests and document decisions.
