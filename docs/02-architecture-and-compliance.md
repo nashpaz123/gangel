@@ -1,0 +1,14 @@
+# Architecture and detailed design
+Proposed modular monolith: browser RTL UI with SVG body map; API; PostgreSQL; durable DB-backed job worker; reverse proxy HTTPS. Build artifacts in CI, not on small server. Start local, then Lightsail 2GB; no Kubernetes or managed DB initially.
+## Data
+Appointment (external ID, clinic, schedule, status); patient identity (restricted); interview (channel, consent, state, tree version); problem (region, side, symptom tags, priority, trauma, timeline, patient-stated relationships); answer (question ID, raw and normalized value, input method, timestamp, confirmation, provenance); transcript; summary (version, reviewer, status); jobs and audit events. Distinguish unknown from explicitly denied. Preserve source evidence. Encrypt and restrict transcript access.
+## Interfaces
+Odoro adapter, messaging adapter, telephony adapter, model adapter. Authenticate webhooks, deduplicate events, retry with backoff, persist job leases and idempotency keys. Patient link uses expiring opaque token and appropriate identity verification; never put medical details in messages or URLs. CRM role-based access and MFA. Separate patient and staff endpoints.
+## AI
+Conversation manager selects approved tree questions; extractor proposes structured facts; writer produces faithful narrative with unresolved items. Validate structured output; no invented facts or clinical advice. External approved speech/LLM providers; avoid routing continuous audio through app server where possible. Version prompts and evaluate against clinician-approved synthetic or properly deidentified examples.
+## Capacity
+500 appointments/month (~25/workday) is planning volume, not benchmark. Target load test: 30 active visual sessions, 3 calls, CRM access for 60 minutes; p95 local save/read <500ms excluding provider latency, no lost answers or duplicate calls, stable memory and CPU credits. Cap calls at 2–3 initially. 2GB is a hypothesis; 4GB if memory constrained, separate media worker if needed. Single server is a failure point.
+## Security gates
+Israeli Privacy Protection Law including Amendment 13, Data Security Regulations 2017, Patient Rights Law and medical confidentiality; legal review required, not a compliance certification. Determine controller/processor roles, database security level, retention, consent, vendor contracts, data location/transfers, incident response and telephony obligations. Least privilege, MFA, encrypted transport/storage/backups, restricted DB, audit, patching, tested restore and deletion. No real patient data before approval. No secrets in repo. Rotate any exposed credentials. GitHub OIDC scoped IAM role for deployment; private repo recommended for internal material.
+## Deployment
+Local Docker Compose; proposed Ubuntu Lightsail + Caddy + PostgreSQL, encrypted off-host S3 backup, budget alerts, infrastructure as code. Region, credit eligibility, domain, RPO/RTO and backup retention pending. No deployment yet.
