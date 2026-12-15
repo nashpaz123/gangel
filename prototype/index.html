@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guardian Angel | הכנה לביקור</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="site"><div class="brand"><span class="mark" aria-hidden="true">✚</span><div><b lang="en" dir="ltr">Guardian Angel</b><small>הכנה לביקור אורתופדי</small></div></div><span class="badge"><i></i> סביבת הדגמה</span></header>
+<main>
+<div class="intro"><div class="eyebrow">קליטה לפני הביקור</div><h1>הביקור מתחיל כאן.</h1><p>במספר צעדים נכין סיכום של מה שחשוב לספר לרופא.</p></div>
+<nav aria-label="שלבי השאלון"><ol id="steps"></ol></nav>
+<div class="layout">
+<section class="card interview" aria-labelledby="question"><div id="panel"></div><footer id="actions"></footer></section>
+<aside class="card map" aria-labelledby="map-heading">
+<div class="map-head"><h2 id="map-heading">מפת הגוף</h2><div class="toggle" aria-label="כיוון תצוגה"><button type="button" data-view="front">מלפנים</button><button type="button" data-view="back">מאחור</button></div></div>
+<div class="map-field">
+<svg viewBox="0 0 200 290" aria-hidden="true">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#c8ded7"/><stop offset="1" stop-color="#e2eee8"/></linearGradient></defs>
+<circle cx="100" cy="134" r="83" fill="none" stroke="#dae9e0"/><circle cx="100" cy="134" r="65" fill="none" stroke="#dae9e0"/><path d="M100 40V250M16 134H184" stroke="#dae9e0" stroke-dasharray="3 5"/>
+<g fill="url(#body)" stroke="#91b5a8" stroke-width="1.2" stroke-linejoin="round">
+<ellipse cx="100" cy="33" rx="18" ry="23"/><path d="M91 53q0 12-14 14-15 1-21 17l-13 46-9 39q-2 8 5 10 6 0 9-10l12-35 12-30 4 28-5 27 6 39 4 58-7 14q-1 4 7 5h12l2-9 2-62 3-34 3 34 2 62 2 9h12q8-1 7-5l-7-14 4-58 6-39-5-27 4-28 12 30 12 35q3 10 9 10 7-2 5-10l-9-39-13-46q-6-16-21-17-14-2-14-14z"/>
+</g><path d="M100 74v64m-16 9q16 10 32 0" stroke="#91b5a8" fill="none" stroke-dasharray="3 3"/>
+</svg>
+<button type="button" class="pin pin-a" data-pin="a"></button><button type="button" class="pin pin-b" data-pin="b"></button><button type="button" class="pin pin-back" data-pin="back" aria-label="גב"></button>
+</div><p id="map-help"></p>
+</aside>
+<aside class="card summary" aria-labelledby="summary-heading"><div class="summary-icon" aria-hidden="true">☷</div><h2 id="summary-heading">הסיכום שלי</h2><p>יתעדכן לאורך השאלון.</p><div id="summary"></div></aside>
+</div>
+<div class="notice"><span aria-hidden="true">ⓘ</span> הדגמה עם תרחישים בדויים בלבד. המערכת אינה מספקת אבחנה או המלצות טיפול.</div>
+</main>
+</body>
+</html>
