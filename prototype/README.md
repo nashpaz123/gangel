@@ -36,3 +36,8 @@ The version picker is shared hosting code under `prototype/hosting/`. Install
 after uploading each new release. It lists complete numbered releases and
 generates their `demo.html` entry pages without changing the tagged assets.
 Caddy picks up newly generated pages without a reload.
+
+Add a short Hebrew note for each new version in `prototype/hosting/release-notes.json`.
+Install that file alongside `version-picker.css` before regenerating the picker.
+The notes appear on hover and keyboard focus. A release without a note shows a
+placeholder until its note is added.

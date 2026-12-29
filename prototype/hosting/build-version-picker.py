@@ -1,4 +1,6 @@
 """Generate navigable entry pages from the retained releases on Lightsail."""
+from html import escape
+import json
 import os
 from pathlib import Path
 import re
@@ -12,13 +14,22 @@ def version_key(release):
     return tuple(map(int, release.name[1:].split(".")))
 
 
-def build_picker(releases):
+def version_option(candidate, active_release, notes):
+    version = candidate.name
+    current = ' aria-current="page"' if candidate == active_release else ""
+    note_id = f"release-notes-{version.replace('.', '-')}"
+    note = escape(notes.get(version, "הערות גרסה טרם נוספו."))
+    return (
+        '<span class="version-option">'
+        f'<a href="/versions/{version}/" aria-describedby="{note_id}"{current}>{version}</a>'
+        f'<span class="version-notes" id="{note_id}" role="tooltip" dir="rtl">{note}</span>'
+        '</span>'
+    )
+
+
+def build_picker(releases, notes):
     for release in releases:
-        links = []
-        for candidate in releases:
-            current = ' aria-current="page"' if candidate == release else ""
-            version = candidate.name
-            links.append(f'<a href="/versions/{version}/"{current}>{version}</a>')
+        links = [version_option(candidate, release, notes) for candidate in releases]
         picker = (
             '<nav class="version-picker" aria-label="גרסת ההדגמה">'
             '<span>גרסת ההדגמה</span><div dir="ltr">' + "".join(links) + "</div></nav>"
@@ -42,4 +53,6 @@ if __name__ == "__main__":
         if VERSION.fullmatch(release.name) and release.is_dir()
         and all((release / asset).is_file() for asset in ("index.html", "app.js", "style.css"))
     )
-    build_picker(sorted(retained, key=version_key, reverse=True))
+    with (BASE / "release-notes.json").open(encoding="utf-8") as source:
+        notes = json.load(source)
+    build_picker(sorted(retained, key=version_key, reverse=True), notes)
