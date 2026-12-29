@@ -21,3 +21,18 @@ sudo /usr/local/sbin/guardian-angel-release switch v2.0.0
 ```
 
 The switch replaces the symlink atomically without a Caddy restart. Verify with the live HTTPS URL and the smoke test for the selected tag. Application releases do not capture server configuration or operating system changes.
+
+### Browser version picker
+
+The main URL serves the active release. The picker uses separate URLs such as
+`/versions/v1.0.0/` and `/versions/v2.0.0/`, so selecting a version does not
+change the default for anyone else. Previously saved browser state remains
+available because both URLs use the same origin and the app's existing
+version-specific storage keys.
+
+The version picker is shared hosting code under `prototype/hosting/`. Install
+`version-picker.css` in `/srv/guardian-angel-demo/` and use the provided
+`Caddyfile` on the existing demo host. Run `build-version-picker.py` as root
+after uploading each new release. It lists complete numbered releases and
+generates their `demo.html` entry pages without changing the tagged assets.
+Caddy picks up newly generated pages without a reload.

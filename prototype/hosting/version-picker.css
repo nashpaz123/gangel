@@ -1,0 +1,36 @@
+.version-picker {
+  align-items: center;
+  background: #e5eee7;
+  border-bottom: 1px solid #dce6dc;
+  color: #173c33;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 4px 12px;
+  justify-content: flex-end;
+  padding: 4px max(5vw, 14px);
+}
+.version-picker div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.version-picker a {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #174c3e;
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.version-picker a[aria-current="page"] {
+  background: white;
+  border-color: #87a99b;
+  font-weight: bold;
+  text-decoration: none;
+}
+.version-picker a:focus-visible {
+  outline: 3px solid #558c27;
+  outline-offset: 2px;
+}
