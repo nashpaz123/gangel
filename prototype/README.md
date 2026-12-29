@@ -1,15 +1,23 @@
 # Guardian Angel intake demo
 
-Open the [Stockholm demo](https://13-62-214-160.sslip.io/) and choose one of the three fictional stories. The story suggests initial areas using a fixed mapping. The tester confirms the list and priority, answers the versioned shoulder and back questions, and reviews the summary.
+Open the [Stockholm demo](https://13-62-214-160.sslip.io/) and choose a fictional story. Confirm the affected areas and priority, answer the shoulder and back questions, and review the summary. Editing an answer in the summary updates the same response. An edit after confirmation requires another confirmation.
 
-The browser stores only selections from the built-in fixtures under `he-intake-1`. Reset clears the active selections. There are no free-text fields, outbound form submissions, external models, patient identifiers, analytics, or application database. The question tree is for prototype review and requires clinical approval before patient use.
+Version 2 draws on the shoulder and back pain and injury sheets in the interview workbook. The interviewer training document informs the order of the intake and review. This subset skips unresolved choices, self-examination, treatment and escalation logic. Only built-in synthetic choices are available. Session state lives in the browser, with separate storage for each questionnaire version. A roll back or forward restores access to the corresponding version's saved session on that browser.
 
-## Run locally
+## Run and test
 
-Run `python3 -m http.server 8080 --directory prototype` from the repository root, then open `http://localhost:8080`.
+From the repository root, run `python3 -m http.server 8080 --directory prototype`. With Python Playwright and Chromium installed, run `python3 prototype/smoke.py http://localhost:8080`.
 
-Install the Python Playwright package and Chromium, then run `python3 prototype/smoke.py http://localhost:8080`.
+## Lightsail releases
 
-## Deployment
+Git tags identify each source release. On the Stockholm host, each published release has its own root-owned directory under `/srv/guardian-angel-demo/releases/`. Caddy serves the directory pointed to by `/srv/guardian-angel-demo/current`.
 
-Caddy serves the three static assets on the existing Stockholm Lightsail prototype instance. Its HTTPS hostname resolves to a Lightsail static address. Deploy by uploading the assets to a fresh release directory under `/srv/guardian-angel-demo/`, then atomically switching the `current` symlink. Roll back by switching the symlink to the preceding release. The test does not require AWS credentials and can target the deployed HTTPS URL.
+For a new release, prepare a fresh directory with `index.html`, `app.js`, and `style.css` from the matching tag. Upload it under a new version directory. Retain preceding releases. On the server:
+
+```sh
+sudo /usr/local/sbin/guardian-angel-release list
+sudo /usr/local/sbin/guardian-angel-release switch v1.0.0
+sudo /usr/local/sbin/guardian-angel-release switch v2.0.0
+```
+
+The switch replaces the symlink atomically without a Caddy restart. Verify with the live HTTPS URL and the smoke test for the selected tag. Application releases do not capture server configuration or operating system changes.
