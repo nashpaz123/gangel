@@ -1,0 +1,29 @@
+13-62-214-160.sslip.io {
+	header {
+		Cache-Control "no-store"
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+		Referrer-Policy "no-referrer"
+		X-Content-Type-Options "nosniff"
+		Permissions-Policy "microphone=(), camera=(), geolocation=()"
+	}
+	encode zstd gzip
+
+	handle /version-picker.css {
+		root * /srv/guardian-angel-demo
+		file_server
+	}
+
+	handle_path /versions/* {
+		root * /srv/guardian-angel-demo/releases
+		file_server {
+			index demo.html
+		}
+	}
+
+	handle {
+		root * /srv/guardian-angel-demo/current
+		file_server {
+			index demo.html index.html
+		}
+	}
+}

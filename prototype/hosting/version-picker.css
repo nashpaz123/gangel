@@ -1,0 +1,75 @@
+.version-picker {
+  align-items: center;
+  background: #e5eee7;
+  border-bottom: 1px solid #dce6dc;
+  color: #173c33;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 4px 12px;
+  justify-content: flex-end;
+  padding: 4px max(5vw, 14px);
+}
+.version-picker div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.version-picker a {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #174c3e;
+  display: inline-flex;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.version-picker a[aria-current="page"] {
+  background: white;
+  border-color: #87a99b;
+  font-weight: bold;
+  text-decoration: none;
+}
+.version-picker a:focus-visible {
+  outline: 3px solid #558c27;
+  outline-offset: 2px;
+}
+
+.version-option {
+  position: relative;
+}
+
+.version-notes {
+  background: #173c33;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px #173c3329;
+  color: white;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  padding: 8px 12px;
+  position: absolute;
+  text-align: start;
+  visibility: hidden;
+  width: 16rem;
+  z-index: 5;
+}
+
+.version-option:hover .version-notes,
+.version-option:focus-within .version-notes {
+  visibility: visible;
+}
+
+@media (max-width: 600px) {
+  .version-picker {
+    position: relative;
+  }
+
+  .version-option {
+    position: static;
+  }
+
+  .version-notes {
+    inset-inline: 14px;
+    width: auto;
+  }
+}
